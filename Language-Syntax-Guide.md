@@ -1,4 +1,4 @@
-The Moirai Programming Language has a syntax that is inspired by Kotlin and Scala. Many language constructs are prefixed with a keyword to aid the parser in determining what follows. The key distinguishing feature of Moirai is the Fin type parameter, which allows the Halting Problem to be solved for all programs written in Moirai. While many other languages feature while loops and recursion, Moirai does _not _support these features.
+The Moirai Programming Language has a syntax that is inspired by Kotlin and Scala. Many language constructs are prefixed with a keyword to aid the parser in determining what follows. The key distinguishing feature of Moirai is the Fin type parameter, which allows the Halting Problem to be solved for all programs written in Moirai. While many other languages feature while loops and recursion, Moirai does _not _ support these features.
 
 # Data Types
 Moirai features the following basic types:

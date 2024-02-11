@@ -85,7 +85,7 @@ val x = List(1, 2, 3)
 size(x)
 ```
 
-Note that explicit type parameters are _not _required when invoking a function. Moirai uses limited constraint-based type inference to determine what types to use in the instantiation given the formal arguments to the function.
+Note that explicit type parameters are _not_ required when invoking a function. Moirai uses limited constraint-based type inference to determine what types to use in the instantiation given the formal arguments to the function.
 
 Higher-order functions can also be defined:
 ```

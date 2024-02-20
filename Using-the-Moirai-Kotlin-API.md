@@ -1,11 +1,3 @@
-# Script Types
-
-In Moirai, there are three distinct types of files:
-
-1. **Pure Transient**: files sent over a network which do not import anything at all, using only base language features (In the serverless cloud function analogy, this type of script replaces JSON. Note: No JSON is ever sent over the network).
-1. **Transient Script**: files sent over a network which have **exactly one import**, and they use the API available in that single import in addition to base language features (In the serverless cloud function analogy, this type of script replaces JSON. Note: No JSON is ever sent over the network).
-1. **Library Scripts**: files that can _never_ be sent over the network, which can contain an arbitrary number of imports, which can freely use the API available in all imports, and which can use base language features (In the serverless cloud function analogy, this type of script replaces the cloud function code itself).
-
 # Execution Strategies
 
 There are two general strategies for executing scripts.

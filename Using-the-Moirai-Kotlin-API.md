@@ -1,17 +1,3 @@
-# The Public API
-
-In the Kotlin programming language, the **internal** keyword is used to prevent external libraries from accessing symbols (technically in Java Bytecode it is still possible to see and invoke the missing symbols). The internal keyword is used extensively throughout the Moirai code base to prevent mutable or confusing data structures from being exposed to end users.
-
-Moirai exposes the following public API in the Kotlin library, when imported:
-
-* ScriptType.kt
-* ExecutionCache.kt
-* SourceStore.kt
-* Errors.kt
-* CompilerFrontend.kt
-* Value.kt
-* Eval.kt
-
 # Script Types
 
 In Moirai, there are three distinct types of files:
@@ -32,6 +18,20 @@ The best place to find examples is TestUtils.kt which contains the following met
 
 1. **testEval**: This demonstrates the first (slower) execution strategy.
 1. **testGradual**: This demonstrates the second (cache aware) execution strategy.
+
+# The Public API
+
+In the Kotlin programming language, the **internal** keyword is used to prevent external libraries from accessing symbols (technically in Java Bytecode it is still possible to see and invoke the missing symbols). The internal keyword is used extensively throughout the Moirai code base to prevent mutable or confusing data structures from being exposed to end users.
+
+Moirai exposes the following public API in the Kotlin library, when imported:
+
+* ScriptType.kt
+* ExecutionCache.kt
+* SourceStore.kt
+* Errors.kt
+* CompilerFrontend.kt
+* Value.kt
+* Eval.kt
 
 # Requirements to Execute a Script
 

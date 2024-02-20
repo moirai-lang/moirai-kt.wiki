@@ -34,3 +34,11 @@ This interface abstracts the concept of **in-memory** caching of semantic artifa
 
 ## SourceStore
 This interface abstracts the concept of storing source code out-of-memory, for example on the hard disk, in a database, or to be furnished by an external web service.
+
+## Architecture
+This interface is used during the total cost calculations for a script. It defines two fields:
+
+* defaultNodeCost: A long integer literal that is used to represent computations that have a cost of exactly one on your platform. Every AST node in the tree will have at least this cost.
+* costUpperLimit: A long integer literal that is used to represent the upper bound of the cost of a script. If the cost calculation phase of the compiler exceeds this limit, the computation will immediately be rejected.
+
+The long integers which would be appropriate depend entirely on how Moirai is being used, and on the performance characteristics of the physical hardware where the Moirai interpreter is executing. The end user is encouraged to use statistics from actual customer traffic when determining these numbers when used in production environments.

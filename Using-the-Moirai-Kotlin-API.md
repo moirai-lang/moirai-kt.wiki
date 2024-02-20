@@ -16,16 +16,16 @@ Moirai exposes the following public API in the Kotlin library, when imported:
 
 In Moirai, there are three distinct types of files:
 
-1. **Pure Transient**: files sent over a network which do not import anything at all, using only base language features.
-1. **Transient Script**: files sent over a network which have **exactly one import**, and they use the API available in that single import in addition to base language features.
-1. **Library Scripts**: files that can _never_ be sent over the network, which can contain an arbitrary number of imports, which can freely use the API available in all imports, and which can use base language features.
+1. **Pure Transient**: files sent over a network which do not import anything at all, using only base language features (In the serverless cloud function analogy, this type of script replaces JSON. Note: No JSON is ever sent over the network).
+1. **Transient Script**: files sent over a network which have **exactly one import**, and they use the API available in that single import in addition to base language features (In the serverless cloud function analogy, this type of script replaces JSON. Note: No JSON is ever sent over the network).
+1. **Library Scripts**: files that can _never_ be sent over the network, which can contain an arbitrary number of imports, which can freely use the API available in all imports, and which can use base language features (In the serverless cloud function analogy, this type of script replaces the cloud function code itself).
 
 # Execution Strategies
 
 There are two general strategies for executing scripts.
 
 1. The first strategy is the clean, full topological sort strategy. It is very expensive and is unsuited for production environments.
-1. The second strategy is to store library scripts in a cache, and then only ever execute **Transient** and **Pure Transient** scripts using the **eval** method.
+1. The second strategy is to store **Library** scripts in a cache, and then only ever execute **Transient** and **Pure Transient** scripts using the **eval** method.
 
 ## Examples
 The best place to find examples is TestUtils.kt which contains the following methods:

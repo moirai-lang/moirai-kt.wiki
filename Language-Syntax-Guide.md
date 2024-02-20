@@ -1,5 +1,32 @@
 The Moirai Programming Language has a syntax that is inspired by Kotlin and Scala. Many language constructs are prefixed with a keyword to aid the parser in determining what follows. The key distinguishing feature of Moirai is the Fin type parameter, which allows the Halting Problem to be solved for all programs written in Moirai. While many other languages feature while loops and recursion, Moirai does _not_ support these features.
 
+# Script Types
+
+In Moirai, there are three distinct types of files. The intent of this design choice is to acknowledge that caching of semantic artifacts (types/symbols) is required for performance reasons in a serverless application.
+
+## Pure Transient
+Files sent over a network which do not import anything at all, using only base language features (In the serverless cloud function analogy, this type of script replaces JSON. Note: No JSON is ever sent over the network).
+
+The syntax is very simple, just make a file and _omit_ the transient script statement, _omit_ the script keyword, and have exactly _zero_ import statements. The script should bypass the file header part of the grammar and start writing definitions or expressions directly.
+
+## Transient Script
+Files sent over a network which have **exactly one import**, and they use the API available in that single import in addition to base language features (In the serverless cloud function analogy, this type of script replaces JSON. Note: No JSON is ever sent over the network).
+
+To create such a file, add the following to the top of the file: `transient script my.network.api` where my.network.api is the name of the single file being imported.
+
+## Library Scripts
+Files that can _never_ be sent over the network, which can contain an arbitrary number of imports, which can freely use the API available in all imports, and which can use base language features (In the serverless cloud function analogy, this type of script replaces the cloud function code itself).
+
+The syntax to create such a file is to use the **script** keyword and give the script a name, then add zero or more imports:
+
+```
+script my.network.api
+import my.first.import
+import my.second.import
+```
+
+Once this script has been compiled and stored in a cache, it can then be imported in a transient script using the `transient script my.network.api` syntax.
+
 # Data Types
 Moirai features the following basic types:
 

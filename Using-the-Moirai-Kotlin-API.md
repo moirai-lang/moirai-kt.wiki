@@ -27,6 +27,12 @@ There are two general strategies for executing scripts.
 1. The first strategy is the clean, full topological sort strategy. It is very expensive and is unsuited for production environments.
 1. The second strategy is to store library scripts in a cache, and then only ever execute **Transient** and **Pure Transient** scripts using the **eval** method.
 
+## Examples
+The best place to find examples is TestUtils.kt which contains the following methods:
+
+1. **testEval**: This demonstrates the first (slower) execution strategy.
+1. **testGradual**: This demonstrates the second (cache aware) execution strategy.
+
 # Requirements to Execute a Script
 
 Users who are new to the Moirai Programming Language may be surprised to find out that the **eval** method in Eval.kt requires certain interfaces to be implemented by the user. _No useful default implementations are provided._
@@ -36,9 +42,3 @@ This interface abstracts the concept of **in-memory** caching of semantic artifa
 
 ## SourceStore
 This interface abstracts the concept of storing source code out-of-memory, for example on the hard disk, in a database, or to be furnished by an external web service.
-
-# Examples
-The best place to find examples is TestUtils.kt which contains the following methods:
-
-1. **testEval**: This demonstrates the first (slower) execution strategy.
-1. **testGradual**: This demonstrates the second (cache aware) execution strategy.

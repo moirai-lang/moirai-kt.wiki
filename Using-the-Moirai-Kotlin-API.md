@@ -20,6 +20,7 @@ Moirai exposes the following public API in the Kotlin library, when imported:
 * ScriptType.kt
 * ExecutionCache.kt
 * SourceStore.kt
+* Architecture.kt
 * Errors.kt
 * CompilerFrontend.kt
 * Value.kt

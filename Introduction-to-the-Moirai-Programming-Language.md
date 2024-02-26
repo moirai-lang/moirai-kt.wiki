@@ -8,7 +8,7 @@ The answer to these questions both involve security:
 * Users would be able to send while(true) scripts over the network and eat up all the threads, taking down the service.
 * Users might somehow jailbreak the execution of their script and gain access to customer data for other tenants.
 
-In Moirai, the Worst-Case Execution Time (WCET) for every script is known at compile time, before execution even starts. This is accomplished by making all collections dependently-typed on a pessimistic upper-bound. This unique property of the Moirai programming language makes it safe for multi-tenant cloud function/serverless technologies. Moirai is even safe enough to support arbitrary cross-machine code injections, even from untrusted machines.
+In Moirai, the Worst-Case Execution Time (WCET) for every script is known at compile time, before execution even starts. The Halting Problem is solved per-request. To accomplish this, all collections are dependently-typed on a pessimistic upper bound, called Fin. Because Moirai cannot access the file system of the host machine, and because the cost-to-execute is known at compile time, arbitrary cross-network code injections are generally safe. Because it is impossible for a single tenant to bring down the server for all users, multi-tenant cloud function services are also generally safe.
 
 # Language Use Cases
 
@@ -82,8 +82,6 @@ Arbitrary code sent over a network is also safe to execute. For this purpose, mo
 
 5 + 6
 ```
-
-The absolute upper limit to the execution cost of Moirai code is determinable at compile-time. The Halting Problem is solved per-request. To accomplish this, all collections are dependently-typed on a pessimistic upper bound, called Fin. Because Moirai cannot access the file system of the host machine, and because the cost-to-execute is known at compile time, arbitrary cross-network code injections are generally safe.
 
 Moirai is _not_ a JSON generator. Moirai replaces JSON completely. At no point is JSON sent over the network, and at no point does the destination server deserialize Moirai into another language. The request sent over the network and the cloud function code are both written in Moirai.
 

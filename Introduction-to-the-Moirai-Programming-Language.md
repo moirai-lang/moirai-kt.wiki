@@ -20,6 +20,15 @@ The absolute upper limit to the execution cost of Moirai code is determinable at
 
 Moirai is _not_ a JSON generator. Moirai replaces JSON completely. At no point is JSON sent over the network, and at no point does the destination server deserialize Moirai into another language. The request sent over the network and the cloud function code are both written in Moirai.
 
+# Language Use Cases
+
+* Multi-tenant serverless/cloud compute services with no cold start time.
+* Replace JSON requests when invoking web APIs.
+* To very quickly update scripts in a live service without needing a full deployment.
+* As a workflow language.
+* As a config language.
+* As a build tool language.
+
 # Worst-Case Execution Time Examples
 The following code can be sent over a network in a POST request to be executed by a server:
 ```
@@ -61,6 +70,11 @@ f(lambda (c: Int, d: Int) -> {
 })
 ```
 This code attempts to sneak past the total cost calculator by using higher-order functions. However, the compiler is smart enough to detect that this code will iterate 10,000 times, which is unacceptable. The computation is rejected and the server returns an error.
+
+# Method for Calculating Worst-Case Execution Time
+Every collection is dependently-typed on a pessimistic upper bound (called Fin). You can only loop if you have a collection. Moirai does not support the **while**, **do while**, or **for** loops. Recursion is impossible because all function invocations are topologically sorted.
+
+Every node in the AST generates a **cost expression**, which is a deeply-nested operator tree, which applies the Max, Mul, and Sum operators to Fin type parameters. The cost expression is itself a type of AST, with its own interpreter. The cost expression for the entire program is executed and if the resulting value is too high, the program is rejected by the server before execution begins.
 
 # Etymology
 Moirai is a term from ancient Greek mythology. It refers the three sisters who personify destiny.

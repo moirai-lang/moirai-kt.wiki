@@ -1,4 +1,4 @@
-The Moirai programming language is designed for multi-tenant serverless cloud compute. Whereas most serverless technologies use a timeout-based protection system, the Moirai interpreter calculates the Worst Case Execution Time (WCET), before execution even begins, and rejects computations that are too expensive.
+The Moirai programming language is designed for multi-tenant serverless cloud compute. Whereas most serverless technologies use a timeout-based protection system, the Moirai interpreter calculates the Worst-Case Execution Time (WCET), before execution even begins, and rejects computations that are too expensive.
 
 Arbitrary code sent over a network is also safe to execute. For this purpose, most existing products start with JSON and add Lisp-like features or embedded Abstract Syntax Trees.
 
@@ -20,7 +20,7 @@ The absolute upper limit to the execution cost of Moirai code is determinable at
 
 Moirai is _not_ a JSON generator. Moirai replaces JSON completely. At no point is JSON sent over the network, and at no point does the destination server deserialize Moirai into another language. The request sent over the network and the cloud function code are both written in Moirai.
 
-# Concept Examples
+# Worst-Case Execution Time Examples
 The following code can be sent over a network in a POST request to be executed by a server:
 ```
 def maxOf<O: Fin>(list: List<Int, O>): Int {

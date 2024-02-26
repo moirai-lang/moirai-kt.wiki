@@ -1,24 +1,14 @@
-The Moirai programming language is designed for multi-tenant serverless cloud compute. Whereas most serverless technologies use a timeout-based protection system, the Moirai interpreter calculates the Worst-Case Execution Time (WCET), before execution even begins, and rejects computations that are too expensive.
+To understand Moirai, ask the following questions first:
 
-Arbitrary code sent over a network is also safe to execute. For this purpose, most existing products start with JSON and add Lisp-like features or embedded Abstract Syntax Trees.
+* Why can't I send raw JavaScript code over the network and have the server execute it and return a response?
+* Why are serverless/cloud function technologies based on timeouts, why are they always single-tenant, why are they so expensive, and why do they have long cold-start times?
 
-```
-// Trivial solution, JSON with an embedded Abstract Syntax Tree.
+The answer to these questions both involve security:
 
-{ "op": "plus", "args": [ { "arg0": 5 }, { "arg1": 6 } ] }
+* Users would be able to send while(true) scripts over the network and eat up all the threads, taking down the service.
+* Users might somehow jailbreak the execution of their script and gain access to customer data for other tenants.
 
-// Slightly better solution, but strings need to be escaped. Nested code becomes unreadable.
-
-{ "script": "(+ 5 6)" }
-
-// Moirai code, sent over a network and directly executed by the server.
-
-5 + 6
-```
-
-The absolute upper limit to the execution cost of Moirai code is determinable at compile-time. The Halting Problem is solved per-request. To accomplish this, all collections are dependently-typed on a pessimistic upper bound, called Fin. Because Moirai cannot access the file system of the host machine, and because the cost-to-execute is known at compile time, arbitrary cross-network code injections are generally safe.
-
-Moirai is _not_ a JSON generator. Moirai replaces JSON completely. At no point is JSON sent over the network, and at no point does the destination server deserialize Moirai into another language. The request sent over the network and the cloud function code are both written in Moirai.
+In Moirai, the Worst-Case Execution Time (WCET) for every script is known at compile time, before execution even starts. This is accomplished by making all collections dependently-typed on a pessimistic upper-bound. This unique property of the Moirai programming language makes it safe for multi-tenant cloud function/serverless technologies. Moirai is even safe enough to support arbitrary cross-machine code injections, even from untrusted machines.
 
 # Language Use Cases
 
@@ -28,6 +18,11 @@ Moirai is _not_ a JSON generator. Moirai replaces JSON completely. At no point i
 * As a workflow language.
 * As a config language.
 * As a build tool language.
+
+# Method for Calculating Worst-Case Execution Time
+Every collection is dependently-typed on a pessimistic upper bound (called Fin). You can only loop if you have a collection. Moirai does not support the **while**, **do while**, or **for** loops. Recursion is impossible because all function invocations are topologically sorted.
+
+Every node in the AST generates a **cost expression**, which is a deeply-nested operator tree, which applies the Max, Mul, and Sum operators to Fin type parameters. The cost expression is itself a type of AST, with its own interpreter. The cost expression for the entire program is executed and if the resulting value is too high, the program is rejected by the server before execution begins.
 
 # Worst-Case Execution Time Examples
 The following code can be sent over a network in a POST request to be executed by a server:
@@ -71,10 +66,26 @@ f(lambda (c: Int, d: Int) -> {
 ```
 This code attempts to sneak past the total cost calculator by using higher-order functions. However, the compiler is smart enough to detect that this code will iterate 10,000 times, which is unacceptable. The computation is rejected and the server returns an error.
 
-# Method for Calculating Worst-Case Execution Time
-Every collection is dependently-typed on a pessimistic upper bound (called Fin). You can only loop if you have a collection. Moirai does not support the **while**, **do while**, or **for** loops. Recursion is impossible because all function invocations are topologically sorted.
+# As a Replacement for Data Transfer Formats (JSON/XML)
+Arbitrary code sent over a network is also safe to execute. For this purpose, most existing products start with JSON and add Lisp-like features or embedded Abstract Syntax Trees.
 
-Every node in the AST generates a **cost expression**, which is a deeply-nested operator tree, which applies the Max, Mul, and Sum operators to Fin type parameters. The cost expression is itself a type of AST, with its own interpreter. The cost expression for the entire program is executed and if the resulting value is too high, the program is rejected by the server before execution begins.
+```
+// Trivial solution, JSON with an embedded Abstract Syntax Tree.
+
+{ "op": "plus", "args": [ { "arg0": 5 }, { "arg1": 6 } ] }
+
+// Slightly better solution, but strings need to be escaped. Nested code becomes unreadable.
+
+{ "script": "(+ 5 6)" }
+
+// Moirai code, sent over a network and directly executed by the server.
+
+5 + 6
+```
+
+The absolute upper limit to the execution cost of Moirai code is determinable at compile-time. The Halting Problem is solved per-request. To accomplish this, all collections are dependently-typed on a pessimistic upper bound, called Fin. Because Moirai cannot access the file system of the host machine, and because the cost-to-execute is known at compile time, arbitrary cross-network code injections are generally safe.
+
+Moirai is _not_ a JSON generator. Moirai replaces JSON completely. At no point is JSON sent over the network, and at no point does the destination server deserialize Moirai into another language. The request sent over the network and the cloud function code are both written in Moirai.
 
 # Etymology
 Moirai is a term from ancient Greek mythology. It refers the three sisters who personify destiny.

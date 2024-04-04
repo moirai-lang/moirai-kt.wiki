@@ -126,6 +126,23 @@ In order to invoke higher-order functions, a lambda is required:
 
 Note that the name of an existing function cannot be passed into higher-order functions directly. Lambda expressions are required to invoke higher-order functions! This restriction aids in the topological sort phase of semantic analysis. Specifically, it helps prevent recursion.
 
+# Cost Expressions
+Under the hood, the language features primitives for calculating the Worst Case Execution Time (WCET). These primitives are called Cost Expressions. There are five Cost Expression types:
+
+1. Number literals
+1. The name of a Fin type parameter
+1. The Max operator, used by **if** and **match**
+1. The Mul operator, used by **for**
+1. The Sum operator, which can be used when appending collections
+
+These Cost Expressions can be used in type literals. For example:
+
+```
+List<T, Max(M, N)>
+```
+
+The order of the arguments usually does not matter. The type checker will rewrite the Cost Expression into a canonical form. This is possible because mathematically speaking, Max, Mul, and Sum operators are all commutative.
+
 # Expressions (In Order of Precedence, High to Low)
 Any expression can be wrapped in parenthesis:
 `(expr)`
